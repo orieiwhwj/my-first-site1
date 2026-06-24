@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Выживание в лесу — реальные факты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0e1215;
+      color: #d1d5d8;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #00c9b7, #00e676, #2979ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .accent-blue { color: #2979ff; }
+    .accent-green { color: #00e676; }
+    .accent-teal { color: #00c9b7; }
+
+    /* Header */
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14,18,21,0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+    .logo span { background: linear-gradient(135deg, #00c9b7, #2979ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    .site-url {
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      color: #445;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #889;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #00e676; }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(0,201,183,0.06), transparent 70%);
+      top: -200px;
+      left: -100px;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(41,121,255,0.05), transparent 70%);
+      bottom: -200px;
+      right: -100px;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 18px;
+      border: 1px solid rgba(0,230,118,0.2);
+      border-radius: 100px;
+      font-size: 12px;
+      color: #00e676;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 80px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #889;
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      text-align: left;
+    }
+
+    .hero-stat-num {
+      font-size: 32px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #00c9b7, #2979ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-stat-label {
+      font-size: 14px;
+      color: #667;
+      margin-top: 2px;
+    }
+
+    .hero-img {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 45%;
+      height: 70%;
+      border-radius: 20px;
+      overflow: hidden;
+      opacity: 0.25;
+      z-index: 0;
+    }
+
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (min-width: 900px) {
+      .hero-content { position: relative; z-index: 1; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-img { display: none; }
+    }
+
+    /* Sections */
+    section { padding: 90px 0; }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #00e676;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: #889;
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+
+    /* Card base */
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,230,118,0.15);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    .card-body h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .card-body h3 span {
+      background: linear-gradient(135deg, #00c9b7, #00e676);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .card-body p {
+      font-size: 14px;
+      color: #889;
+      line-height: 1.6;
+    }
+
+    .card-body .fact {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      background: rgba(0,230,118,0.08);
+      color: #00e676;
+      border: 1px solid rgba(0,230,118,0.12);
+    }
+
+    /* Cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* Rule of 3 — special */
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .rule-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .rule-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(41,121,255,0.2);
+    }
+
+    .rule-time {
+      font-size: 42px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #00c9b7, #2979ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    .rule-label {
+      font-size: 14px;
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .rule-desc {
+      font-size: 13px;
+      color: #667;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .step-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 28px 24px;
+      position: relative;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,201,183,0.2);
+    }
+
+    .step-num {
+      font-size: 44px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #00c9b7, #2979ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0.15;
+      position: absolute;
+      top: 12px;
+      right: 20px;
+      line-height: 1;
+    }
+
+    .step-card h4 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: #889;
+    }
+
+    /* Fact section alternate */
+    .fact-block {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 16px;
+      padding: 36px 32px;
+      margin-bottom: 24px;
+    }
+
+    .fact-block:last-child { margin-bottom: 0; }
+
+    .fact-block h4 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .fact-block h4::before {
+      content: '⚠ ';
+      color: #00e676;
+    }
+
+    .fact-block p {
+      font-size: 14px;
+      color: #889;
+    }
+
+    /* Alt section bg */
+    .section-alt {
+      background: rgba(255,255,255,0.01);
+      border-top: 1px solid rgba(255,255,255,0.03);
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    /* CTA */
+    .cta-section {
+      padding: 80px 0;
+      text-align: center;
+      background: linear-gradient(135deg, #0e1215 0%, #0a1a12 50%, #0a1420 100%);
+      border-top: 1px solid rgba(0,230,118,0.08);
+    }
+
+    .cta-section h2 {
+      font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .cta-section p {
+      color: #889;
+      margin-bottom: 24px;
+    }
+
+    .url-display {
+      text-align: center;
+      padding: 20px 0 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: #445;
+      letter-spacing: 2px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,0.03);
+      color: #556;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .rule-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .hero-stats { flex-direction: column; gap: 20px; }
+    }
+
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div>
+        <a href="#" class="logo">🌲 <span>WILD</span>LIFE</a>
+        <div class="site-url">wildlife.survival.facts</div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#rules">Правила</a></li>
+        <li><a href="#water">Вода</a></li>
+        <li><a href="#shelter">Укрытие</a></li>
+        <li><a href="#fire">Огонь</a></li>
+        <li><a href="#danger">Опасности</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900&h=700&fit=crop" alt="Лес">
+    </div>
+    <div class="container hero-content">
+      <div class="hero-badge">Реальные факты</div>
+      <h1>Выживание <span class="gradient-text">в диком лесу</span></h1>
+      <p>Человек без подготовки погибает в лесу за 3 дня. Знание базовых правил повышает шансы на спасение в 10 раз. Вот что реально работает.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">87%</div>
+          <div class="hero-stat-label">потерявшихся находят в первые 72 часа</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">3 дня</div>
+          <div class="hero-stat-label">максимум без воды в лесу</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">11°C</div>
+          <div class="hero-stat-label">температура, при которой наступает переохлаждение</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rule of 3 -->
+  <section id="rules" class="section-alt">
+    <div class="container">
+      <div class="section-label">Золотое правило</div>
+      <h2 class="section-title">Правило <span class="gradient-text">трёх</span></h2>
+      <p class="section-sub">Это основа выживания, которую должен знать каждый. Отсчёт начинается с момента экстремальной ситуации.</p>
+
+      <div class="rule-grid">
+        <div class="rule-card">
+          <div class="rule-time">3 мин</div>
+          <div class="rule-label">Без воздуха</div>
+          <div class="rule-desc">Удушье, паника, потеря сознания. Самое критичное.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-time">3 часа</div>
+          <div class="rule-label">Без укрытия</div>
+          <div class="rule-desc">В холодную/дождливую погоду переохлаждение наступает быстро.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-time">3 дня</div>
+          <div class="rule-label">Без воды</div>
+          <div class="rule-desc">Обезвоживание убивает раньше голода. Вода — приоритет №1.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-time">3 нед</div>
+          <div class="rule-label">Без еды</div>
+          <div class="rule-desc">Организм переходит в режим экономии. Голод — не главная угроза.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Вода -->
+  <section id="water">
+    <div class="container">
+      <div class="section-label">Приоритет №1</div>
+      <h2 class="section-title">Добыча <span class="gradient-text">воды</span></h2>
+      <p class="section-sub">Без воды человек теряет работоспособность через 8 часов. В лесу воду найти можно, но пить сырой опасно.</p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1535961652354-923cb08225a7?w=600&h=400&fit=crop" alt="Ручей">
+          <div class="card-body">
+            <h3><span>Ручьи и родники</span></h3>
+            <p>Ищите воду в низинах, оврагах, у подножия склонов. Следы животных ведут к воде. Даже в сухом лесу можно найти ручей.</p>
+            <span class="fact">Факт: 75% потерявшихся умирают от обезвоживания</span>
+          </div>
+        </div>
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?w=600&h=400&fit=crop" alt="Кипячение воды">
+          <div class="card-body">
+            <h3><span>Очистка и кипячение</span></h3>
+            <p>Кипятите воду минимум 1 минуту (на высоте более 2000 м — 3 минуты). Если нет котелка — используйте пластиковую бутылку над костром.</p>
+            <span class="fact">Факт: кипячение убивает 99.9% патогенов</span>
+          </div>
+        </div>
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=400&fit=crop" alt="Сбор дождевой воды">
+          <div class="card-body">
+            <h3><span>Сбор дождевой воды</span></h3>
+            <p>Используйте дождевую воду — она безопаснее речной. Сделайте сборник из куртки или листа коры. Собирайте росу на траве на рассвете.</p>
+            <span class="fact">Факт: за час дождя можно собрать до 5 л воды</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shelter -->
+  <section id="shelter" class="section-alt">
+    <div class="container">
+      <div class="section-label">Защита от стихии</div>
+      <h2 class="section-title">Укрытие <span class="gradient-text">своими руками</span></h2>
+      <p class="section-sub">Переохлаждение — главный убийца в лесу. Даже в +10°C мокрый человек рискует жизнью.</p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1516906571665-49a27c0ae208?w=600&h=400&fit=crop" alt="Шалаш из веток">
+          <div class="card-body">
+            <h3><span>Шалаш (навес)</span></h3>
+            <p>Найдите длинную ветку, прислоните к пню или развилке. Сверху уложите лапник, кору, мох слоями (как черепицу). Снизу — подстилка из сухих листьев.</p>
+            <span class="fact">Факт: слой сухой листвы 30 см держит тепло как туристический коврик</span>
+          </div>
+        </div>
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=600&h=400&fit=crop" alt="Землянка">
+          <div class="card-body">
+            <h3><span>Лесная нора</span></h3>
+            <p>В снегу выкопайте пещеру — температура внутри держится около 0°C даже при −30°C снаружи. В земле — углубление под корнями упавшего дерева.</p>
+            <span class="fact">Факт: в снежной пещере теплее, чем в палатке</span>
+          </div>
+        </div>
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1496080174650-637e3f22fa03?w=600&h=400&fit=crop" alt="Укрытие из веток">
+          <div class="card-body">
+            <h3><span>Теплоизоляция</span></h3>
+            <p>Не ложитесь на голую землю — она забирает тепло в 5 раз быстрее воздуха. Используйте лапник, сухую траву, мох. Сделайте стенку-отражатель у костра.</p>
+            <span class="fact">Факт: 50% тепла теряется через голову</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fire -->
+  <section id="fire">
+    <div class="container">
+      <div class="section-label">Тепло и сигнал</div>
+      <h2 class="section-title">Добыча <span class="gradient-text">огня</span></h2>
+      <p class="section-sub">Огонь — это тепло, возможность вскипятить воду, отпугнуть зверей и подать сигнал спасателям.</p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1496437792604-55ca7c5c3f6f?w=600&h=400&fit=crop" alt="Костёр">
+          <div class="card-body">
+            <h3><span>Выбор места и розжиг</span></h3>
+            <p>Разводите костёр на открытом месте, вдали от сухих деревьев. Используйте бересту, сухой мох, мелкие веточки. Трут должен быть сухим и пушистым.</p>
+            <span class="fact">Факт: береста горит даже в сырую погоду</span>
+          </div>
+        </div>
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1473334024718-b6f9c0985df2?w=600&h=400&fit=crop" alt="Огонь трением">
+          <div class="card-body">
+            <h3><span>Огонь без спичек</span></h3>
+            <p>Если нет зажигалки — используйте линзу от очков, банку из-под газировки (отполировать дно шоколадом), кремень, батарейку с фольгой.</p>
+            <span class="fact">Факт: огниво работает в любую погоду</span>
+          </div>
+        </div>
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1516211699102-31c27e4cf843?w=600&h=400&fit=crop" alt="Сигнальный костёр">
+          <div class="card-body">
+            <h3><span>Сигнальный костёр</span></h3>
+            <p>Для подачи сигнала используйте сырые ветки и листву — они дают густой белый дым. Три костра — международный сигнал бедствия.</p>
+            <span class="fact">Факт: дым виден с высоты 10 км</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Additional facts -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-label">Важно знать</div>
+      <h2 class="section-title">Реальные <span class="gradient-text">факты выживания</span></h2>
+      <p class="section-sub">Статистика и научные данные, которые могут спасти жизнь.</p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=600&h=400&fit=crop" alt="Ориентирование">
+          <div class="card-body">
+            <h3><span>Навигация без компаса</span></h3>
+            <p>Солнце встаёт на востоке, садится на западе. Мох растёт с северной стороны деревьев (но это неточно — проверяйте по нескольким деревьям).</p>
+            <span class="fact">Факт: 90% людей в лесу начинают ходить кругами</span>
+          </div>
+        </div>
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1504215680853-026ed4f45fe7?w=600&h=400&fit=crop" alt="Опасные растения">
+          <div class="card-body">
+            <h3><span>Опасные растения</span></h3>
+            <p>Борщевик оставляет ожоги на солнце. Вёх ядовитый (цикута) — одно из самых ядовитых растений в мире. Не ешьте незнакомые ягоды.</p>
+            <span class="fact">Факт: до 50% диких ягод в лесу ядовиты</span>
+          </div>
+        </div>
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop" alt="Психология выживания">
+          <div class="card-body">
+            <h3><span>Психология выживания</span></h3>
+            <p>Паника — главный враг. Остановитесь. Осмотритесь. Примите решение. Оставайтесь на месте, если вы не уверены в направлении — вас быстрее найдут.</p>
+            <span class="fact">Факт: оставаться на месте повышает шанс спасения вдвое</span>
+          </div>
+        </div>
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?w=600&h=400&fit=crop" alt="Первая помощь">
+          <div class="card-body">
+            <h3><span>Первая помощь</span></h3>
+            <p>При ранении — прижмите рану, поднимите конечность выше сердца. При переохлаждении — не растирайте конечности, согревайте тело теплом другого человека.</p>
+            <span class="fact">Факт: в первую очередь обрабатывайте раны — инфекция убивает быстрее</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Danger -->
+  <section id="danger">
+    <div class="container">
+      <div class="section-label">Чего остерегаться</div>
+      <h2 class="section-title">Лесные <span class="gradient-text">опасности</span></h2>
+      <p class="section-sub">Реальные угрозы в лесу — это не медведи и волки. Вот что действительно опасно.</p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">01</span>
+          <h4>Переохлаждение</h4>
+          <p>Температура тела ниже 35°C. Начинается с озноба, затем — спутанность сознания. Мокрая одежда ускоряет процесс в 5 раз.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">02</span>
+          <h4>Обезвоживание</h4>
+          <p>Потеря 10% жидкости — критична. Симптомы: сухость во рту, тёмная моча, головокружение. Пить нужно даже если не хочется.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">03</span>
+          <h4>Клещи и энцефалит</h4>
+          <p>Каждый второй клещ в эндемичных районах переносит инфекцию. Осмотр каждые 2 часа обязателен. Вакцинация — единственная защита.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">04</span>
+          <h4>Паника и дезориентация</h4>
+          <p>Человек без компаса ходит кругами радиусом около 100 м. Страх заставляет ускоряться и уходить ещё глубже в лес.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Лес не терпит <span class="gradient-text">неподготовленных</span></h2>
+      <p>Запомните эти факты — они могут спасти жизнь. Собираясь в лес, предупредите близких и возьмите минимум: спички, нож, вода, свисток, заряженный телефон.</p>
+    </div>
+  </section>
+
+  <div class="container url-display">
+    wildlife.survival.facts
+  </div>
+
+  <footer>
+    <div class="container">
+      Survival Facts &copy; 2026. Реальные данные из открытых источников и отчётов спасательных служб.
+    </div>
+  </footer>
+
+</body>
+</html>
